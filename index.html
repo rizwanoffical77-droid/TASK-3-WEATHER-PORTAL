@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Portal — Live Forecast</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="weather-app">
+    <header class="app-header">
+      <h1>Weather Portal</h1>
+      <p>Real-time weather powered by OpenWeatherMap</p>
+    </header>
+
+    <!-- Search Form -->
+    <form id="search-form" class="search-box">
+      <input 
+        type="text" 
+        id="city-input" 
+        placeholder="Enter city name (e.g., Faisalabad, London)" 
+        required 
+        aria-label="City name"
+      >
+      <button type="submit" id="search-btn">Search</button>
+    </form>
+
+    <!-- 1. Loading Indicator (Hidden by default) -->
+    <div id="loader" class="state-box hidden" role="status">
+      <div class="spinner"></div>
+      <p>Fetching live weather data...</p>
+    </div>
+
+    <!-- 2. Error State Box (Hidden by default) -->
+    <div id="error-box" class="state-box error hidden" role="alert">
+      <p id="error-message">City not found. Please try again.</p>
+    </div>
+
+    <!-- 3. Weather Result Card (Hidden until data loads) -->
+    <section id="weather-card" class="weather-card hidden" aria-live="polite">
+      <div class="location-header">
+        <h2 id="city-name">--</h2>
+        <span id="weather-desc" class="badge">--</span>
+      </div>
+
+      <div class="temp-row">
+        <img id="weather-icon" src="" alt="Weather condition icon">
+        <span id="temperature">--°C</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="label">Feels Like</span>
+          <strong id="feels-like">--°C</strong>
+        </div>
+        <div class="detail-item">
+          <span class="label">Humidity</span>
+          <strong id="humidity">--%</strong>
+        </div>
+        <div class="detail-item">
+          <span class="label">Wind Speed</span>
+          <strong id="wind-speed">-- km/h</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
